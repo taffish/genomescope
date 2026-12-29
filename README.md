@@ -1,34 +1,33 @@
-# taf-genomescope
+# GenomeScope 2.0
 
-TAFFISH wrapper for [GenomeScope 2.0](https://github.com/tbenavi1/genomescope2.0),
-a reference-free genome profiling tool that estimates genome size,
-heterozygosity, repetitiveness, and related properties from k-mer count
-histograms.
+GenomeScope estimates genome size, heterozygosity and repeat content from k-mer count histograms without a reference genome.
 
-This repository packages upstream GenomeScope 2.0 tag `v2.1.0` as a TAFFISH
-tool app. It installs the upstream R package and exposes the command-line
-`genomescope.R` script through the versioned `taf-genomescope` command.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `genomescope` · `2.1.0-r1` · [Upstream](http://genomescope.org/genomescope2.0/) · [TAFFISH Hub](https://taffish.github.io/en/apps/genomescope/2.1.0-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install genomescope
-```
-
-Install the exact release:
-
-```sh
 taf install genomescope 2.1.0-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Supply `reads.histo`, a histogram of 21-mer counts, not raw reads. Use a new writable `genomescope-out/` directory.
 
 ```sh
-taf install --from .
+taf-genomescope-v2.1.0-r1 genomescope.R  -i reads.histo  -o genomescope-out  -k 21
 ```
+
+Read `genomescope-out/summary.txt` for the estimates and inspect the fitted model in `genomescope-out/linear_plot.png`.
 
 ## Usage
 
@@ -130,7 +129,17 @@ upstream help for the complete option list:
 taf-genomescope genomescope.R --help
 ```
 
-## Inputs
+### TAFFISH help
+
+```sh
+taf-genomescope-v2.1.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/genomescope/2.1.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Inputs
 
 GenomeScope does not count k-mers from FASTQ files by itself. It expects a
 histogram where the first column is k-mer multiplicity and the second column is
@@ -153,7 +162,7 @@ jellyfish histo -t 10 reads.jf > reads.histo
 Use dedicated TAFFISH apps or a future TAFFISH flow to generate the histogram,
 then pass the resulting `.histo` file to `taf-genomescope`.
 
-## Outputs
+### Outputs
 
 GenomeScope writes its results to the output directory specified by `-o`.
 Typical outputs include:
@@ -172,7 +181,50 @@ report.json              when --json_report is used
 Optional advanced modes may also write files such as `fitted_hist.png`,
 `lookup_table.txt`, or testing summaries.
 
-## Package
+## Technical Details
+
+Release: [v2.1.0-r1](https://github.com/taffish/genomescope/tree/v2.1.0-r1) · [Package manifest](https://github.com/taffish/genomescope/blob/9544eba68cdd9d259253f8d990eb1a1b02e5a9f6/taffish.toml) · Image: `ghcr.io/taffish/genomescope:2.1.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [GenomeScope 2.0](https://github.com/tbenavi1/genomescope2.0),
+a reference-free genome profiling tool that estimates genome size,
+heterozygosity, repetitiveness, and related properties from k-mer count
+histograms.
+
+This repository packages upstream GenomeScope 2.0 tag `v2.1.0` as a TAFFISH
+tool app. It installs the upstream R package and exposes the command-line
+`genomescope.R` script through the versioned `taf-genomescope` command.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install genomescope
+```
+
+Install the exact release:
+
+```sh
+taf install genomescope 2.1.0-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: genomescope
@@ -182,7 +234,10 @@ kind: tool
 image: ghcr.io/taffish/genomescope:2.1.0-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, installs R and the required R packages from Debian packages,
@@ -231,7 +286,15 @@ Each smoke command is self-contained because the public index runs every
 `[smoke].test` entry in a fresh temporary container. No smoke entry depends on
 files created by an earlier entry.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: Apache-2.0.
+
+### Upstream
 
 - Source: <https://github.com/tbenavi1/genomescope2.0>
 - Tag: <https://github.com/tbenavi1/genomescope2.0/tree/v2.1.0>
@@ -240,3 +303,7 @@ files created by an earlier entry.
 - Citation: Ranallo-Benavidez, Jaron, and Schatz 2020
 - DOI: `10.1038/s41467-020-14998-3`
 - PMID: `32188846`
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
