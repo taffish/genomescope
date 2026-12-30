@@ -8,6 +8,10 @@ GenomeScope estimates genome size, heterozygosity and repeat content from k-mer 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**GenomeScope 2.0** ships as R package `genomescope` 2.1.0. Use `genomescope.R` for command-line profiling or `Rscript` to load the package in a script. Supply a precomputed k-mer histogram. The package excludes k-mer counters and the web interface. Existing output files may be overwritten.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
