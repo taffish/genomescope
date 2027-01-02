@@ -2,9 +2,14 @@
 
 GenomeScope estimates genome size, heterozygosity and repeat content from k-mer count histograms without a reference genome.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+GenomeScope 2.0 is developed by the [GenomeScope 2.0 project](http://genomescope.org/genomescope2.0/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `genomescope` · `2.1.0-r1` · [Upstream](http://genomescope.org/genomescope2.0/) · [TAFFISH Hub](https://taffish.github.io/en/apps/genomescope/2.1.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `genomescope` · `2.1.0-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/genomescope/2.1.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/genomescope) and [GHCR](https://github.com/taffish/genomescope/pkgs/container/genomescope).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
